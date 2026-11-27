@@ -22,8 +22,9 @@
   if (themeBtn) {
     var sync = function () {
       var m = currentMode();
-      themeBtn.setAttribute("aria-label", m === "dark" ? "Switch to light theme" : "Switch to dark theme");
-      themeBtn.setAttribute("title", m === "dark" ? "Light theme" : "Dark theme");
+      var label = m === "dark" ? (themeBtn.dataset.toLight || "Switch to light theme") : (themeBtn.dataset.toDark || "Switch to dark theme");
+      themeBtn.setAttribute("aria-label", label);
+      themeBtn.setAttribute("title", label);
     };
     sync();
     themeBtn.addEventListener("click", function () {
